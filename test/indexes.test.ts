@@ -14,6 +14,11 @@ describe("indexes", () => {
     expect(indexes.backfeed.submissions.name).toBe("backfeed_submissions");
   });
 
+  test("blink indexes have correct names", () => {
+    expect(indexes.blink.profiles.name).toBe("blink_profiles");
+    expect(indexes.blink.links.name).toBe("blink_links");
+  });
+
   test("arbor indexes have correct names", () => {
     expect(indexes.arbor.repositories.name).toBe("arbor_repositories");
     expect(indexes.arbor.users.name).toBe("arbor_users");
@@ -51,6 +56,11 @@ describe("getProductIndexes", () => {
     expect(backfeedIndexes).toHaveLength(2);
   });
 
+  test("returns all blink indexes", () => {
+    const blinkIndexes = getProductIndexes("blink");
+    expect(blinkIndexes).toHaveLength(2);
+  });
+
   test("returns all arbor indexes", () => {
     const arborIndexes = getProductIndexes("arbor");
     expect(arborIndexes).toHaveLength(3);
@@ -60,8 +70,8 @@ describe("getProductIndexes", () => {
 describe("getAllIndexes", () => {
   test("returns all defined indexes", () => {
     const allIndexes = getAllIndexes();
-    // 3 runa + 2 backfeed + 3 arbor = 8
-    expect(allIndexes).toHaveLength(8);
+    // 3 runa + 2 backfeed + 2 blink + 3 arbor = 10
+    expect(allIndexes).toHaveLength(10);
   });
 
   test("each index has a unique name", () => {

@@ -123,7 +123,12 @@ export const indexes = {
         "created_at",
         "updated_at",
       ],
-      sortableAttributes: ["username", "display_name", "created_at", "updated_at"],
+      sortableAttributes: [
+        "username",
+        "display_name",
+        "created_at",
+        "updated_at",
+      ],
     } satisfies IndexConfig,
 
     links: {
@@ -137,7 +142,13 @@ export const indexes = {
         "created_at",
         "updated_at",
       ],
-      sortableAttributes: ["title", "position", "created_at", "updated_at", "clicks"],
+      sortableAttributes: [
+        "title",
+        "position",
+        "created_at",
+        "updated_at",
+        "clicks",
+      ],
     } satisfies IndexConfig,
   },
 
